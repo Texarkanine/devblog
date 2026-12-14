@@ -27,7 +27,7 @@ jobs:
         run: python3 -m unittest discover -s tests
 
       - name: Install ImageMagick
-        uses: mfinelli/setup-imagemagick@v8
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
 
       - name: Build site (validates tags)
         env:
