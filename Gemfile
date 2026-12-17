@@ -18,7 +18,7 @@ group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.18"
   gem 'jekyll-highlight-cards', "~> 3.0"
   gem 'jekyll-loading-lazy', "~> 0.1"
-  gem 'jekyll-mermaid-prebuild', "~> 0.5"
+  gem 'jekyll-mermaid-prebuild', "~> 1.0"
   gem "jekyll-redirect-from", "~> 0.17"
   gem "jekyll-remote-theme", "~> 0.6"
   gem "jekyll-seo-tag", "~> 2.9"
