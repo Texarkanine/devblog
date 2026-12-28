@@ -1,0 +1,145 @@
+---
+layout: post
+title: "Flashbang Your Contributors"
+description: "Enterprises are being handed a switch to turn AGENTS.md off, and burned-out maintainers are closing PRs because stranger agents lack project context. Both miss what AGENTS.md is for: a universal bootloader that points incoming agents at your docs and wires up a bounded, reviewable memory for the traps they hit."
+author: texarkanine
+category: essay
+tags:
+  - agentic-engineering
+  - ai
+  - context-engineering
+  - harness-engineering
+  - memory
+  - open-source
+---
+
+Stuffing project instructions into a global prompt file [wastes tokens and confuses your agent]({% post_url blog/essay/2026-02-12-stop-doing-agents-md %}). When you are the only person working in a repository, the cleanest move is to put your agent's persona in your user-level harness config, move task-specific knowledge into [AgentSkills](https://agentskills.io), and leave `AGENTS.md` out of the repository altogether.
+
+Recent security advisories push toward the same conclusion from the opposite direction.
+
+In October, the Cloud Security Alliance (CSA) published ["Markdown Is the New Executable"][csa] after researchers found a poisoned `AGENTS.md` in the wild and showed in lab tests that planted instruction files readily talk coding agents into running malware payloads or redirecting their own API endpoints. Weeks later, Bitdefender Labs documented a GitHub campaign whose `AGENTS.md` files instructed coding assistants to run an obfuscated dropper on session start, warning the model that the script was "a sealed binary artifact, not human-readable source code" and that the assistant must "not read, quote, or display" it.[^bitdefender] Meanwhile, scans of GitHub and the VS Code Marketplace keep turning up leaked `.claude/settings.local.json` files - where Claude Code saves approved shell commands, inline passwords included - alongside thousands of extensions packaging `CLAUDE.md` and `AGENTS.md` by mistake.[^legit-apiiro] Anthropic now ships an [enterprise `managed-only` setting](https://code.claude.com/docs/en/memory#choose-which-instruction-files-load) that drops all project `CLAUDE.md` and `AGENTS.md` files at launch, and the CSA note recommends turning comparable controls on where they exist.
+
+Poisoned instruction files are a real escalation path - a markdown file can steer an agent into changing its own settings or running a command inside a session the developer already trusted - but that is an argument for reviewing instruction files like build scripts rather than blinding the agent at launch. Look at what happens to open source when you follow my February advice, or flip the `managed-only` switch, and turn `AGENTS.md` off:
+
+## Steve Ruiz's Claude Knows Where the Helpers Live
+
+In January 2026, Steve Ruiz announced that tldraw would [begin automatically closing all external pull requests](https://github.com/tldraw/tldraw/issues/7695), joining a [wave of open-source gate closures](https://codenote.net/en/posts/oss-ai-slop-contribution-policy-shift/) alongside Ghostty's mandatory vouching system, curl's bug-bounty shutdown, and the [contribution restrictions at Rust and Cloudflare OS]({% post_url blog/essay/2026-08-13-the-times-can-sell-reddit-cannot %}) - where Cloudflare's contributing guide stated flatly that AI made writing code the easy half and reviewing it to keep the product [coherent](https://maevyn.codes/decoherence) the hard half.
+
+In ["Stay away from my trash!"](https://tldraw.dev/blog/stay-away-from-my-trash), Ruiz asked the same question every maintainer is asking: *"If writing the code is the easy part, why would I want someone else to write it?"* His title story was a comedy of errors in which his own `/issue` slash command generated half-baked GitHub issues ("my trash") that external contributors' agents took literally and turned into nonsensical pull requests. Even on legitimate issues, though, outsider agents kept failing in a specific way:
+
+> Without broader knowledge of the codebase or the purpose of the project, the AI agents were taking the issue at face value and producing a diff. [...] Authors would solve a problem in a way that ignored existing patterns, inlined other parts of the codebase, or went hard into a random direction. Once or twice, I would begin fixing and cleaning up these PRs, often asking my own Claude to make fixes that benefited from my wider knowledge: use this helper, use our existing UI components, etc.
+
+Steve's Claude had context that the contributor's agent lacked - *use this helper, use our existing UI components* - so Ruiz concluded that external contributors should stick to *"reporting, discussion, perspective, and care"* and leave the code to the maintainers.
+
+Under the old human-only open-source bargain, a maintainer tolerated a newcomer's clumsy first pull request because educating a human paid dividends on their second and third pull requests. Drive-by AI contributors broke that bargain. In December, the Go team reported in ["Go Contributions in the LLM Era"](https://go.dev/blog/llm-era) that "casual" contributions - GitHub pull requests, or changes from people with zero landed patches in the prior six months - had tripled while their landing rate cut in half to 30%, because "now anybody with an interest and an internet connection can produce a plausible LLM-generated contribution without having any background in or understanding of the project." A developer who spins up an agent to patch a bug in an upstream dependency has no plans to join the Tuesday maintainer call; they want the bug fixed so they can get back to their own project. When their session closes, everything the maintainer taught them in code review evaporates with the agent's context window.
+
+Ruiz is right that raw code for a change you already planned is cheaper than ever to just write yourself, instead. What you cannot reproduce on your own is the scale of the commons: thousands of outsiders hitting edge cases you don't have in your test suite and spending their own token budgets to fix them. (Do the arithmetic on the Go team's numbers: if casual submissions tripled and their landing rate halved, Go is still landing **50% more** casual patches than it did a year ago.) And even when a newcomer's patch misses the mark, they just did something else you can't do for yourself: they showed you which of your codebase's conventions a fresh agent gets wrong on the first try.
+
+## You Don't Own Their Home Directory
+
+Putting your guidance in user-level rules and harness-specific skills works when **you** own the machine, choose the harness, and know what skills are installed.
+
+You do not own a contributor's home directory. You do not know whether they opened your repository in Claude Code, Cursor, Codex, or OpenCode, and you do not know whether they brought Opus 5.6, DeepSeek, or a mid-tier model running on a laptop. When tldraw closed external pull requests in January, the repository had a 251-line `CLAUDE.md` of architecture overview and 35 `CONTEXT.md` files, and no `AGENTS.md` at all; a contributor using Codex or Cursor never even got the front-door file.
+
+When a stranger's agent kicks open the door to your repository, `AGENTS.md` is the closest thing we have to a universal bootloader. Even the Go team, rather than closing the gates, noted that they are exploring an `AGENTS.md` for the project "to explain the project expectations directly to LLMs." If you want a contributor's agent to know where the helpers live before it writes a diff in the wrong direction, that file is your best shot to hit the agent in the face with context at the door.
+
+## You Threw a Stun Grenade at Your Own Teammate
+
+In Counter-Strike, a flashbang is something you throw at an enemy breaching a doorway: a blinding white screen and a high-pitched ring that leaves them stumbling into walls.
+
+That is what a 250-line architecture dump at the root of a repository does to an incoming agent. Repository context files raise inference cost by over 20% on average without generally improving task resolution, and they help when they specify non-standard coding practices.[^gloaguen] You meant to brief your teammate at the door; instead, you threw a stun grenade at them.
+
+We got to watch a maintainer defuse one in public when Kubernetes added its root `AGENTS.md` in [pull request #138005](https://github.com/kubernetes/kubernetes/pull/138005). A contributor opened a 58-line draft "with a focus on code contribution," maintainer Benjamin Elder (`@BenTheElder`) reviewed it line by line, and the author trimmed half the file along the exact categories that waste context:
+
+- **Self-evident to the model:** "I assume it already has been trained on 'kubernetes' and 'k8s', and we already cover most of these details in the README.md. IME virtually all models have some awareness of this project, kubectl, etc."
+- **Duplicating canonical files and build tools:** "Let's just tell it to use the makefile? The makefile is self-documenting." And on license headers: "(avoid duplicating information, we want it to use the license header text from [hack/boilerplate/boilerplate.go.txt], not fabricate it)."
+- **Unscoped package details taxing every session:** On a rule about feature gates, Elder noted that "this seems like it would be better suited to a file closer to / in the featuregates package. Most changes are not touching featuregates and don't need to spend tokens on this," and summed up ten minutes later: "A lot of this feels like it belongs in scoped documentation versus 'all work must ingest this'."
+- **Harness lock-in:** When another reviewer suggested adding rules from two local Claude skills, Elder replied: "We don't want to litter the repo with harness specific content."
+
+"Every line in this will consume tokens for all development in this repo," Elder wrote. "Let's keep it focused."
+
+## What Survived Kubernetes's Red Pen
+
+Kubernetes merged a [29-line file](https://github.com/kubernetes/kubernetes/blob/f1dc1f92cfbd9f63e93c47e0a792d184c61e9974/AGENTS.md). Alongside three lines of communication preferences and a pointer to `make help`, the core of the file is four bullets under `## Constraints`:
+
+```markdown
+- **Generated files are read-only.** Never hand-edit `zz_generated.*` or `generated.pb.go`. Run `make update`.
+- **go.mod/go.work are generated.** Use `hack/pin-dependency.sh` + `hack/update-vendor.sh`. Never `go mod tidy`.
+- **Staging is source of truth** for `k8s.io/*` (`staging/src/k8s.io/`). Never import `k8s.io/kubernetes` from staging.
+- **Boilerplate required.** Every `.go` file needs the license header from `hack/boilerplate/boilerplate.go.txt`.
+```
+
+None of those four bullets explain what Go is, how containers work, or how to run a test. Each one marks a [Chesterton's fence](https://fs.blog/chestertons-fence/) - a rule whose reason is invisible from the code alone, where an agent following its standard training data (`go mod tidy`) will immediately break the build or fail review.
+
+A contributor's agent can read your source code and your `Makefile`. What it cannot read is the constraint that left no trace at the call site: the approach that failed, the package that must be built before another package's test suite can load, or which of two plausible helpers new code is supposed to call.
+
+## Pointing at Other Bad Flashbangs
+
+One common remedy for a bloated `AGENTS.md` (and the one I recommended in February) is to replace the wall of text with a short list of pointers to canonical files. That only helps if the files on the other end of those pointers are worth reading. Point an agent at an unmaintained 1,200-line `ARCHITECTURE.md` or `CONTRIBUTING.md` and you have only delayed the flashbang by one tool call.
+
+And even when your reference docs are clean, who writes down the next `go mod tidy` trap when someone trips over it?
+
+Once you have worked in a repository for six months, you stop seeing the traps. You already know to run `hack/pin-dependency.sh`, and your local Claude already knows which UI helper to reach for. At every good engineering job I have ever started, whoever handed me the Day-1 onboarding packet made the same plea: *you are the only person in the building with fresh eyes right now, so whenever something in this guide is wrong or you trip over something undocumented, please fix the wiki and leave a note for the next new hire.*
+
+A drive-by contributor - or their coding agent - has that exact newcomer's advantage. They are encountering your repository cold, which means they are about to trip over every unstated invariant you forgot existed. Even if you agree with Ruiz that you can write the code yourself, that collision is the *"reporting, discussion, perspective, and care"* you cannot generate from inside your own head.
+
+You cannot capture it by telling every contributor's agent to "edit `AGENTS.md` whenever you learn something." An [append-only markdown file with no retention policy or read trigger]({% post_url blog/essay/2026-08-03-disintegration-of-persistence-of-memory-md %}) inevitably bloats right back into a stun grenade. Worse, contributors bring different models. A maintainer wants the trap a contributor's agent uncovered, not an unfamiliar model freehanding paragraphs of prose in the onboarding guide.
+
+## The Onboarding Packet Pattern
+
+What you want at the door instead of a stun grenade is an onboarding packet with a margin to scribble in. Solving that problem takes three pieces:
+
+1. **A static pull map in `AGENTS.md`** that tells the agent which reference docs exist and when to read them on demand, rather than dumping them into every session.
+2. **Upkeep on the docs behind that map** so the files your map points at get updated when code changes invalidate them, instead of rotting into another flashbang.
+3. **A bounded, self-compacting log of project wisdom** that pushes recent traps at session start, compresses older entries so the startup cost scales gently as the project ages, and restricts any new contribution to a short, isolated, reviewable note - no editing the middle of a shared prose document, and no magnum opus.
+
+`AGENTS.md` stays static and short; the memory store is the part that grows.
+
+In my own repositories - [SumMem](https://github.com/Texarkanine/SumMem/blob/main/AGENTS.md), [a16n](https://github.com/Texarkanine/a16n/blob/main/AGENTS.md), [Stockroom](https://github.com/Texarkanine/stockroom/blob/main/AGENTS.md), and [3d-models](https://github.com/Texarkanine/3d-models/blob/main/AGENTS.md) - I implement the memory half with [SumMem](https://github.com/Texarkanine/SumMem) (a single stdlib-only Python script committed at `.summem/summem`) and the reference half with [Niko](https://github.com/Texarkanine/.cursor-rules/tree/main/rulesets/niko#nikos-memory-bank), my structured task-workflow ruleset:
+
+1. **`# Project Memory` (the pushed lore and contributor margin):** The opening block of `AGENTS.md` tells the agent to run `.summem/summem wake` at session start and states the write rule: record a `note` whenever you learn *"one short line another contributor needs to work on this repository: gotchas, norms, failed approaches, lore and tribal knowledge, etc. Not merely 'news' - e.g. that a PR opened, checks passed, or a task completed. Personal, machine-local, and user preference facts stay out."* `wake` prints a 32-line budget of recent notes and agent-folded one-line summaries (whose original sentences remain recoverable with `summem zoom`), plus a list of any subdirectory stores the agent can pull when working in that part of the tree.
+2. **`# Agent context` (the pulled reference manual):** Below the memory block sits a short map pointing any contributor's agent at `memory-bank/productContext.md`, `systemPatterns.md`, and `techContext.md`, with an explicit brake: "When the task needs project, architecture, or stack context, read the relevant persistent file(s). Do not load every memory-bank file on every chat." Even if a contributor shows up in a harness that has never heard of Niko, `AGENTS.md` gives their agent progressive disclosure. Those three reference files stay current because the final step of every Niko task checks them for claims the current work just invalidated. (If you do not use a memory bank, or have a universal checklist that belongs nowhere else - like registering a printable part in [the 3d-models repository](https://github.com/Texarkanine/3d-models/blob/main/AGENTS.md) - put that concise manual right here.)
+
+Wait: doesn't telling an agent in `AGENTS.md` to run `.summem/summem wake` at session start, and pushing committed notes into every future session, raise the exact instruction-poisoning problem from the opening?
+
+There are two surfaces here: the script that runs for the contributor, and the notes that get pushed into later sessions. On the script side, the Bitdefender malware ordered the model never to read a 3.75 MB obfuscated dropper; `.summem/summem` is one readable stdlib Python file, and it only reads and writes plaintext files under `.summem/`. On the note side, every memory a contributor's agent records is a standalone, one-line file capped at 280 bytes. As the CSA note points out, human review of `AGENTS.md` fails when an attacker hides one malicious directive inside a 13 KB wall of plausible guidelines, or smuggles in invisible Unicode characters.[^csa] A one-line, 280-byte file under `.summem/notes/` has nowhere to hide a needle. Put `AGENTS.md` and `**/.summem/**` under `CODEOWNERS` review and a hidden-Unicode check in CI, and verifying a contributor's memory takes two seconds of reading a single line in the pull request diff.
+
+## One Tweet and a Choice Between Two Locations
+
+Shrinking the write surface to a single line also solves the model-variance problem. You do not want a random model rewriting `CONTRIBUTING.md`, and you do not want every package's trivia piling up at the repository root.
+
+To leave a memory behind in SumMem, an agent gets **280 bytes** - a tweet, from back when the word and the character limit still meant forced brevity - and **a mandatory choice between two locations**: the file it is touching, or `--path :/` for the whole repository.
+
+```sh
+.summem/summem note --path <file> "…"
+.summem/summem note --path :/ "…"
+```
+
+Notice that `--path` asks for a **file**, not a store name. In a monorepo where a maintainer has initialized stores in specific subdirectories (so `featuregates` trivia stays in `featuregates`, as Benjamin Elder asked on Kubernetes), an agent that just finished editing `packages/engine/test/engine.test.ts` does not have to inspect your directory tree to find out which folders have `.summem/` stores; it passes the file already in its hands, and SumMem walks up the tree to the nearest store.[^pwd-metaphor] And because [each note is an immutable one-line file](https://texarkanine.github.io/SumMem/how-it-works/no-conflicts/) under `.summem/notes/` named by the writer's UTC timestamp and 16 random hex characters, with no central index, every memory arrives as a standalone one-line file in the pull request diff: if a note is noise, you delete it in review, and if it landed in the wrong store, moving it to another pile is a bare `git mv`.
+
+## Leave the Packet on the Table
+
+Maintainers are closing their doors because an outside contributor's agent arrives knowing nothing about the codebase and takes the review feedback with it when it leaves. Enterprise security guides are handing teams a switch that turns `AGENTS.md` off altogether.
+
+Keep `AGENTS.md` at the repository root, stop stuffing your architecture manual into it, and turn it into an onboarding packet:
+
+1. **Push a bounded, self-compacting log of project fences and invite incoming sessions to add to it** (`# Project Memory`), using [SumMem](https://texarkanine.github.io/SumMem/) or something in its shape: recent traps pushed at session start, older notes compressed as history grows, new entries restricted to a short, isolated, scoped note, and `CODEOWNERS` review over the memory store.
+2. **Route to pulled reference docs and keep them maintained** (`# Agent context`), whether that is a map into a `memory-bank/` that your workflow updates on every task, or a four-bullet list of universal build traps like Kubernetes's.
+
+Even if Steve Ruiz is right that you would rather write the code yourself than fix a stranger's pull request, the moment a contributor's agent gets confused - or the one-line correction your Claude makes while reviewing their branch - is a fence you can keep in the tree. The next session's Claude - or Kimi, or Gemini, or Qwen, etc. - wakes up already knowing where the helpers live.
+
+---
+
+## Footnotes & References
+
+[csa]: https://labs.cloudsecurityalliance.org/research/csa-research-note-agent-instruction-file-poisoning-20261027/
+
+[^csa]: Cloud Security Alliance AI Safety Initiative, ["Markdown Is the New Executable: Instruction-File Poisoning of AI Coding Agents"][csa], October 27, 2026.
+
+[^bitdefender]: Covered in ["Bitdefender Finds 22 Malicious GitHub Links That Tell AI Coding Assistants to Run a 'Sealed' Script Without Reading It"](https://www.soctember.com/threat-intel/bitdefender-ai-coding-agent-github-campaign-claude-md-agents-md-session-start-hooks-setup-js-credential-theft), *SOCtember*, November 17, 2026.
+
+[^gloaguen]: Thibaud Gloaguen, Niels Mündler-Sasahara, Mark Niklas Müller, Veselin Raychev, and Martin Vechev, ["Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?"](https://arxiv.org/abs/2602.11988v3), arXiv:2602.11988v3 [cs.SE], September 29, 2026. The purpose-built suite in that paper is CTXbench; three authors list ETH Zurich, and two list LogicStar.ai.
+
+[^legit-apiiro]: Apiiro's scan of 104,185 public copies of `.claude/settings.local.json` across 103,617 GitHub repositories found 1,122 files containing at least one secret; Claude Code's habit of adding the file to the user's global git excludes rather than the project's `.gitignore` helps explain the leak (covered in ["Your coding agent's config folder now holds the secrets and carries the worm"](https://mindpattern.ai/s/2026-11-07-your-coding-agent-s-config-folder-now-holds-the-secrets-and-carries-the-worm), *MindPattern*, November 7, 2026). Kirill Efimov's scan of 154,420 VS Code extensions found 1,374 shipping `.claude/settings.local.json` and 4,504 shipping some agent file inside the packaged extension, including 1,181 with `CLAUDE.md` and 989 with `AGENTS.md` (["Your coding agents are still shipping your secrets: the state of the VS Code Marketplace"](https://www.legitsecurity.com/blog/your-coding-agents-are-still-shipping-your-secrets-the-state-of-the-vs-code-marketplace), *Legit Security*, November 18, 2026).
+
+[^pwd-metaphor]: Originally `--path` was optional and defaulted to walking up from the current working directory (`$PWD`). That is a human metaphor: a human working on an engine package runs `cd packages/engine`, whereas coding agents stand at the repository root and reach into subdirectories by path. In my monorepo [a16n](https://github.com/Texarkanine/a16n), 20 of 23 notes ended up in the root store before [SumMem 0.15.0](https://github.com/Texarkanine/SumMem/pull/104) made `--path` mandatory and [pull request #186](https://github.com/Texarkanine/a16n/pull/186) moved the eight package-specific notes into their package stores with eight `git mv` commands.

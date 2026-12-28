@@ -63,6 +63,20 @@ The line is drawn around review and disclosure, because a polished PR no longer 
 
 A moderator decree, not a member vote - same position as Codeberg, opposite procedure.
 
+---
+
+> Today, large language models (LLMs) with reasoning capabilities and sophisticated agentic harnesses analyze, debug, and generate code at the level of experts in the field. LLMs have become a powerful tool in the hands of responsible and experienced developers.
+> <br>[...]<br>
+> Accountability for contributions to Go rests with people, not AI or other tools. Contributors must stand by and represent their contributions, regardless of how they were authored.
+> <br>[...]<br>
+> - CL descriptions must contain a concise summary at the top, preferably written by hand.
+>
+> The last requirement serves as a simple backstop: it is difficult to write a coherent CL description or issue comment without fully understanding what a change or issue is about.
+> <br><br>
+> -- The Go team, [Go Contributions in the LLM Era](https://go.dev/blog/llm-era), December 14, 2026
+
+Unlike Codeberg, r/opensource, or Rust's ban on LLM-created code, Go welcomes machine-generated patches outright, even with casual CL volume tripled and its landing rate halved to 30%. The community line moves to human accountability and engineer formation: no AI co-authors (only humans can sign the CLA), and line-by-line ownership so junior engineers still acquire judgment. A hand-written CL summary is the proof-of-understanding gate - a CAPTCHA for reading your own diff.
+
 ## Old Order
 
 An individual draws a near-total line for their own work.
@@ -257,6 +271,16 @@ His response to Lawson, from 43 years of professional programming, 1980 to 2023.
 
 Rassam has migrated: a hand-loom weaver who has gone out into the city to see what factory jobs there are and realized that you can't go home again.
 
+---
+
+> It is clear to me that my days of writing code at large is over. Agents can do it faster, better, more correctly, and with a more circumspect view of the application domain than I ever will.
+> <br>[...]<br>
+> Now that my inadequacies as a coder have been laid bare for me, perhaps I may also find I am not as creative or full of ideas as I'd like to think I am.
+> <br><br>
+> -- Victor Liu, [Reflections on half a career as a software engineer](https://victorliu.info/reflections-on-half-a-career.html), December 26, 2026
+
+His response to [End Of An Era](https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era), written after Opus repeatedly uncovered "staggering bugs" in his ten-year simulation tool - mourning a craft practiced "for love of the game" along with his confidence that he was ever good at it. Still Romantic for now ("I just don't know where the lines are yet"), though his closing woodworking analogy - table saws and drill presses yes, plywood and particle board no - already sketches a move toward Mennonite once the dust settles.
+
 ## The English
 
 No line. Full adoption, no stated boundary, enthusiasm - the Amish word for the rest of us.
@@ -278,6 +302,16 @@ Nine days after GPT-4 shipped, Yegge had already sounded the horn in [Cheating i
 > -- Geoffrey Huntley, [What do I mean by some software devs are "ngmi"?](https://ghuntley.com/ngmi/), February 7, 2025
 
 The sequel to his conversion at the pool in [An "oh fuck" moment in time](https://ghuntley.com/oh-fuck/) (January 14, 2025), where he left Cursor running a Rust-to-Haskell port with CoreAudio FFI while swimming with his kids and returned to find it working, announcing that non-adopters were "frankly not gonna make it." Here he defines the acronym: no mass layoffs required—just a quiet, brutal sorting where developers who dismiss models as hype self-select out while high-agency cyborgs take the wheel.
+
+---
+
+> I haven't begun a new project with hand-written code in Xcode since March. I haven't read any of the code in agent-driven projects either — it's inconsequential. It can be rewritten in seconds; easy come, easy go. [...] The only hand-written code I still work on is with my production apps, and that is rapidly going to become a major competitive disadvantage, rather than a badge I can wear with pride.
+> <br>[...]<br>
+> You're fooling yourself if you expect hand-written code to be anything more than a temporary blip in history.
+> <br><br>
+> -- Steven Troughton-Smith, [End Of An Era](https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era), December 24, 2026
+
+His practice is pure English - churning out iPhone 5 and Windows Phone emulators, a native iPad port of *SimCity 2000*, and two or three playable 4K60 DirectX 12 Swift games a day without reading a line of code - yet the post around it reads like a Romantic elegy. Instead of mourning hand-typed code, he mourns everything abundance breaks around it: software moats, open-source motivation, and building in public when tomorrow's model can one-shot a ten-year project or clone an App Store category overnight.
 
 ---
 
