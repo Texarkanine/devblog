@@ -63,6 +63,20 @@ The line is drawn around review and disclosure, because a polished PR no longer 
 
 A moderator decree, not a member vote - same position as Codeberg, opposite procedure.
 
+---
+
+> Today, large language models (LLMs) with reasoning capabilities and sophisticated agentic harnesses analyze, debug, and generate code at the level of experts in the field. LLMs have become a powerful tool in the hands of responsible and experienced developers.
+> <br>[...]<br>
+> Accountability for contributions to Go rests with people, not AI or other tools. Contributors must stand by and represent their contributions, regardless of how they were authored.
+> <br>[...]<br>
+> - CL descriptions must contain a concise summary at the top, preferably written by hand.
+>
+> The last requirement serves as a simple backstop: it is difficult to write a coherent CL description or issue comment without fully understanding what a change or issue is about.
+> <br><br>
+> -- The Go team, [Go Contributions in the LLM Era](https://go.dev/blog/llm-era), December 14, 2026
+
+Unlike Codeberg, r/opensource, or Rust's ban on LLM-created code, Go welcomes machine-generated patches outright, even with casual CL volume tripled and its landing rate halved to 30%. The community line moves to human accountability and engineer formation: no AI co-authors (only humans can sign the CLA), and line-by-line ownership so junior engineers still acquire judgment. A hand-written CL summary is the proof-of-understanding gate - a CAPTCHA for reading your own diff.
+
 ## Old Order
 
 An individual draws a near-total line for their own work.
