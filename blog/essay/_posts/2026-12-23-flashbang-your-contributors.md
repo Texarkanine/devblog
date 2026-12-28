@@ -33,11 +33,11 @@ Steve's Claude had context that the contributor's agent lacked - *use this helpe
 
 Under the old human-only open-source bargain, a maintainer tolerated a newcomer's clumsy first pull request because educating a human paid dividends on their second and third pull requests. Drive-by AI contributors broke that bargain. In December, the Go team reported in ["Go Contributions in the LLM Era"](https://go.dev/blog/llm-era) that "casual" contributions - changes from people with zero landed patches in the prior six months - had tripled over the preceding quarter while their landing rate cut in half to 30%, because "now anybody with an interest and an internet connection can produce a plausible LLM-generated contribution without having any background in or understanding of the project." A developer who spins up an agent to patch a bug in an upstream dependency has no plans to join the Tuesday maintainer call; they want the bug fixed so they can get back to their own project. When their session closes, everything the maintainer taught them in code review evaporates with the agent's context window.
 
-Ruiz is right that raw code from a stranger is cheaper than ever to write yourself. What you cannot reproduce on your own is a newcomer's blind spots: seeing which of your codebase's conventions a fresh agent gets wrong on the first try.
+Ruiz is right that raw code for a change you already planned is cheaper than ever to just write yourself, instead. What you cannot reproduce on your own is the scale of the commons: thousands of outsiders hitting edge cases you don't have in your test suite and spending their own token budgets to fix them. (Do the arithmetic on the Go team's numbers: if casual submissions tripled and their landing rate halved, Go is still landing **50% more** casual patches than it did a year ago.) And even when a newcomer's patch misses the mark, they just did something else you can't do for yourself: they showed you which of your codebase's conventions a fresh agent gets wrong on the first try.
 
 ## You Don't Own Their Home Directory
 
-Putting your guidance in user-level rules and harness-specific skills works when you own the machine, chose the harness, and know what skills are installed.
+Putting your guidance in user-level rules and harness-specific skills works when **you** own the machine, choose the harness, and know what skills are installed.
 
 You do not own a contributor's home directory. You do not know whether they opened your repository in Claude Code, Cursor, Codex, or OpenCode, and you do not know whether they brought Opus 5.6, DeepSeek, or a mid-tier model running on a laptop. When tldraw closed external pull requests in January, the repository had a 251-line `CLAUDE.md` of architecture overview and 35 `CONTEXT.md` files, and no `AGENTS.md` at all; a contributor using Codex or Cursor never even got the front-door file.
 
@@ -47,7 +47,7 @@ When a stranger's agent kicks open the door to your repository, `AGENTS.md` is t
 
 In Counter-Strike, a flashbang is something you throw at an enemy breaching a doorway: a blinding white screen and a high-pitched ring that leaves them stumbling into walls.
 
-That is what a 250-line architecture dump at the root of a repository does to an incoming agent. An [ETH Zurich benchmark](https://arxiv.org/abs/2602.11988) found that repository context files increase inference cost by over 20% on average without generally improving task resolution - while noting that context files *are* useful when they specify non-standard, project-specific practices. You meant to brief your teammate at the door; instead, you threw a stun grenade at them.
+That is what a 250-line architecture dump at the root of a repository does to an incoming agent. Repository context files raise inference cost by over 20% on average without generally improving task resolution, and they help when they specify non-standard coding practices.[^gloaguen] You meant to brief your teammate at the door; instead, you threw a stun grenade at them.
 
 We got to watch a maintainer defuse one in public when Kubernetes added its root `AGENTS.md` in [pull request #138005](https://github.com/kubernetes/kubernetes/pull/138005). A contributor opened a 58-line draft "with a focus on code contribution," maintainer Benjamin Elder (`@BenTheElder`) reviewed it line by line, and the author trimmed half the file along the exact categories that waste context:
 
@@ -83,7 +83,7 @@ Once you have worked in a repository for six months, you stop seeing the traps. 
 
 A drive-by contributor - or their coding agent - has that exact newcomer's advantage. They are encountering your repository cold, which means they are about to trip over every unstated invariant you forgot existed. Even if you agree with Ruiz that you can write the code yourself, that collision is the *"reporting, discussion, perspective, and care"* you cannot generate from inside your own head.
 
-You cannot capture it by telling every contributor's agent to "edit `AGENTS.md` whenever you learn something." An [append-only markdown file with no retention policy or read trigger]({% post_url blog/essay/2026-08-03-disintegration-of-persistence-of-memory-md %}) inevitably bloats right back into a stun grenade. Worse, contributors bring different models. A maintainer wants the trap a contributor's agent uncovered, not an unfamiliar model freelancing paragraphs of prose in the onboarding guide.
+You cannot capture it by telling every contributor's agent to "edit `AGENTS.md` whenever you learn something." An [append-only markdown file with no retention policy or read trigger]({% post_url blog/essay/2026-08-03-disintegration-of-persistence-of-memory-md %}) inevitably bloats right back into a stun grenade. Worse, contributors bring different models. A maintainer wants the trap a contributor's agent uncovered, not an unfamiliar model freehanding paragraphs of prose in the onboarding guide.
 
 ## The Onboarding Packet Pattern
 
@@ -91,7 +91,7 @@ What you want at the door instead of a stun grenade is an onboarding packet with
 
 1. **A static pull map in `AGENTS.md`** that tells the agent which reference docs exist and when to read them on demand, rather than dumping them into every session.
 2. **Upkeep on the docs behind that map** so the files your map points at get updated when code changes invalidate them, instead of rotting into another flashbang.
-3. **A bounded, self-compacting log of project fences** that pushes recent traps at session start, compresses older entries so the startup cost scales gently as the project ages, and restricts any new contribution to a short, isolated, reviewable note - no editing the middle of a shared prose document, and no magnum opus.
+3. **A bounded, self-compacting log of project wisdom** that pushes recent traps at session start, compresses older entries so the startup cost scales gently as the project ages, and restricts any new contribution to a short, isolated, reviewable note - no editing the middle of a shared prose document, and no magnum opus.
 
 `AGENTS.md` stays static and short; the memory store is the part that grows.
 
@@ -115,34 +115,7 @@ To leave a memory behind in SumMem, an agent gets **280 bytes** - a tweet, from 
 .summem/summem note --path :/ "…"
 ```
 
-When I first set up nine package stores in my agent-customization monorepo [a16n](https://github.com/Texarkanine/a16n) in August - where my own agents wake up cold across isolated git worktrees, arriving as just as much of a stranger to yesterday's session as an outside contributor's agent would - `--path` was optional on `note` and defaulted to walking up from the current working directory (`$PWD`).
-
-That default could only ever pick the root. `$PWD` is a human metaphor: a human working on the engine package runs `cd packages/engine` in their terminal. Coding agents stand at the repository root and reach into subdirectories by path - and because the script lives at `.summem/summem`, the agent *had* to stand at the repository root for `.summem/summem` to resolve!
-
-In one August session, an `a16n` agent ran `.summem/summem wake --path packages/engine` at the start of its turn, discovered that two plugin packages must be built before the engine's test file can load, and then recorded that discovery with a bare `.summem/summem note`:
-
-```sh
-.summem/summem note "Engine package tests import @a16njs/plugin-cursor and @a16njs/plugin-claude; those packages must be built before pnpm --filter @a16njs/engine test can load engine.test.ts"
-```
-
-Because `$PWD` was the repository root, the note [landed in the root store](https://github.com/Texarkanine/a16n/commit/cd343962ac18f1f09927489612d902784b71827f). Every subsequent session in the repository - including one fixing a typo in the documentation - was now spending tokens on how to load `engine.test.ts`, the exact unscoped-context tax Benjamin Elder rejected on Kubernetes. By November, `a16n` held 20 notes in its root store and 3 notes across its nine package stores, six of which sat empty.
-
-## Eight Renames and Zero Lines Changed
-
-Even with a tight write rule, agents over-record and misfile. In another `a16n` session, an agent deleted two unused imports and decided that cleanup warranted [four separate commemorative notes](https://github.com/Texarkanine/a16n/commit/b6e3d46ca9df1e0962ed9420c481f114dd699905).
-
-Because SumMem is built so [concurrent branches never merge-conflict](https://texarkanine.github.io/SumMem/how-it-works/no-conflicts/) - each note is an immutable one-line file under `.summem/notes/` named by the writer's UTC timestamp and 16 random hex characters, with no central index or positional numbering - every memory an agent writes arrives as a **one-line file in the pull request diff**. If a note is noise, you delete the file in review.
-
-And if a good note landed in the wrong store, that same conflict-free file layout makes re-scoping trivial. When we audited `a16n`'s 20 root notes in November ([pull request #186](https://github.com/Texarkanine/a16n/pull/186)), twelve belonged at the root and eight belonged in packages:
-
-- The engine test note mentioned three packages (`engine`, `plugin-cursor`, and `plugin-claude`), which made it sound cross-cutting - yet only someone running `engine` tests ever needed that warning. It belonged in `packages/engine`.
-- Another note named a single documentation page, stating that it was the [sole user-facing place explaining that two gitignore modes are repository-wide](https://github.com/Texarkanine/a16n/blob/97930848b70179451999c3024a06bb40a57aa4fb/.summem/notes/20261009T193507Z-ed4fe26a6eaaafbb), and that nobody should repeat that explanation in CLI help, the FAQ, or examples. That note named one file, yet the person most likely to violate it would be editing CLI help in `packages/cli` or examples elsewhere. It stayed at `:/`.
-
-Moving the eight package-specific notes out of `a16n`'s root store and into their package stores ([in commit 97930848](https://github.com/Texarkanine/a16n/commit/97930848b70179451999c3024a06bb40a57aa4fb)) took eight `git mv` commands: eight pure renames (`R100`), zero lines changed.[^surgery] Because the store is a grow-only set of self-contained files, you can pick a memory out of one pile, drop it into another pile, and nothing cares.
-
-A month later, in [SumMem 0.15.0](https://github.com/Texarkanine/SumMem/pull/104), I abolished the `$PWD` default and hid empty child stores from root `wake`. Every `summem note` now requires `--path`. And `--path` on `note` asks for a **file**, not a store name: an agent that just finished editing `packages/engine/test/engine.test.ts` passes `--path packages/engine/test/engine.test.ts` (the file already in its hands) without having to inspect your directory tree to find out which folders have `.summem/` stores initialized, and SumMem walks up the tree to the nearest started store, printing ``Saved to `:/packages/engine` `` so the destination is unmistakable.
-
-Will forcing agents to type `--path <file>` or `--path :/` make them pause and reason about who needs the note, or will they develop a lazy reflex for `--path :/`? And when outside contributors show up with their own agents, how often will they leave a note you want to keep? Check back in six months. What holds right now is that an agent can no longer skip the scope choice by omitting the flag, and when a note lands in the wrong place, fixing it takes two seconds and `git mv`.
+Notice that `--path` asks for a **file**, not a store name. In a monorepo where a maintainer has initialized stores in specific subdirectories (so `featuregates` trivia stays in `featuregates`, as Benjamin Elder asked on Kubernetes), an agent that just finished editing `packages/engine/test/engine.test.ts` does not have to inspect your directory tree to find out which folders have `.summem/` stores; it passes the file already in its hands, and SumMem walks up the tree to the nearest store.[^pwd-metaphor] And because [each note is an immutable one-line file](https://texarkanine.github.io/SumMem/how-it-works/no-conflicts/) under `.summem/notes/` named by the writer's UTC timestamp and 16 random hex characters, with no central index, every memory arrives as a standalone one-line file in the pull request diff: if a note is noise, you delete it in review, and if it landed in the wrong store, moving it to another pile is a bare `git mv`.
 
 ## Leave the Packet on the Table
 
@@ -165,6 +138,8 @@ Even if Steve Ruiz is right that you would rather write the code yourself than f
 
 [^bitdefender]: Covered in ["Bitdefender Finds 22 Malicious GitHub Links That Tell AI Coding Assistants to Run a 'Sealed' Script Without Reading It"](https://www.soctember.com/threat-intel/bitdefender-ai-coding-agent-github-campaign-claude-md-agents-md-session-start-hooks-setup-js-credential-theft), *SOCtember*, November 17, 2026.
 
+[^gloaguen]: Thibaud Gloaguen, Niels Mündler-Sasahara, Mark Niklas Müller, Veselin Raychev, and Martin Vechev, ["Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?"](https://arxiv.org/abs/2602.11988v3), arXiv:2602.11988v3 [cs.SE], September 29, 2026. The purpose-built suite in that paper is CTXbench; three authors list ETH Zurich, and two list LogicStar.ai.
+
 [^legit-apiiro]: Apiiro's scan of 104,185 public copies of `.claude/settings.local.json` across 103,617 GitHub repositories found 1,122 files containing at least one secret; Claude Code's habit of adding the file to the user's global git excludes rather than the project's `.gitignore` helps explain the leak (covered in ["Your coding agent's config folder now holds the secrets and carries the worm"](https://mindpattern.ai/s/2026-11-07-your-coding-agent-s-config-folder-now-holds-the-secrets-and-carries-the-worm), *MindPattern*, November 7, 2026). Kirill Efimov's scan of 154,420 VS Code extensions found 1,374 shipping `.claude/settings.local.json` and 4,504 shipping some agent file inside the packaged extension, including 1,181 with `CLAUDE.md` and 989 with `AGENTS.md` (["Your coding agents are still shipping your secrets: the state of the VS Code Marketplace"](https://www.legitsecurity.com/blog/your-coding-agents-are-still-shipping-your-secrets-the-state-of-the-vs-code-marketplace), *Legit Security*, November 18, 2026).
 
-[^surgery]: In `a16n`, all twenty root notes were still loose files under `.summem/notes/`, so moving them was a bare `git mv`. If an older note has already been folded into a summary, SumMem's [surgery script](https://texarkanine.github.io/SumMem/advanced/surgery/) (`surgery.py`) unpacks the summary back into its exact original loose note files (preserving the original timestamp and filename), at which point you `git mv` the loose note to its new store and let the old store refold.
+[^pwd-metaphor]: Originally `--path` was optional and defaulted to walking up from the current working directory (`$PWD`). That is a human metaphor: a human working on an engine package runs `cd packages/engine`, whereas coding agents stand at the repository root and reach into subdirectories by path. In my monorepo [a16n](https://github.com/Texarkanine/a16n), 20 of 23 notes ended up in the root store before [SumMem 0.15.0](https://github.com/Texarkanine/SumMem/pull/104) made `--path` mandatory and [pull request #186](https://github.com/Texarkanine/a16n/pull/186) moved the eight package-specific notes into their package stores with eight `git mv` commands.
