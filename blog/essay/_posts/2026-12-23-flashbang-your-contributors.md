@@ -126,7 +126,7 @@ Keep `AGENTS.md` at the repository root, stop stuffing your architecture manual 
 1. **Push a bounded, self-compacting log of project fences and invite incoming sessions to add to it** (`# Project Memory`), using [SumMem](https://texarkanine.github.io/SumMem/) or something in its shape: recent traps pushed at session start, older notes compressed as history grows, new entries restricted to a short, isolated, scoped note, and `CODEOWNERS` review over the memory store.
 2. **Route to pulled reference docs and keep them maintained** (`# Agent context`), whether that is a map into a `memory-bank/` that your workflow updates on every task, or a four-bullet list of universal build traps like Kubernetes's.
 
-Even if Steve Ruiz is right that you would rather write the code yourself than fix a stranger's pull request, the moment a contributor's agent gets confused - or the one-line correction your Claude makes while reviewing their branch - is a fence you can keep in the tree. The next session's Claude wakes up already knowing where the helpers live.
+Even if Steve Ruiz is right that you would rather write the code yourself than fix a stranger's pull request, the moment a contributor's agent gets confused - or the one-line correction your Claude makes while reviewing their branch - is a fence you can keep in the tree. The next session's Claude - or Kimi, or Gemini, or Qwen, etc. - wakes up already knowing where the helpers live.
 
 ---
 
