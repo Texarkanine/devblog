@@ -24,11 +24,18 @@ tags:
 - The Promised Neverland / I'm pretty sure they're sapient
   - we modeled human intelligence in computers pretty analogously to how human consciousness maybe works, I think they're just too slow. One day that'll change and *we'll* be too slow.
   - [Do Not Build the LLM Torture Factory](https://www.seangoedecke.com/do-not-build-the-llm-torture-factory/)
-- Just Try the Thing
 - Context 2 Ashes
   - Cursor Doc Indexing
   - Cursor Codebase Embedding
   - Cursor CMD+K
+  - "How to work" scaffolding got eaten by model weights (and took vendor RAG features down with it), while memory, isolation, and closed-loop verification refused to die and migrated out of the harness into plain files and the OS.
+- Two Readers, Zero Overlap
+  - Humans arrive in the first two weeks via curation (Kagi Small Web) to read essays; user-triggered AI assistants show up around day 87 to read reference pages (1,579 fetches -> 12 clicks).
+  - Google Search Console's "Crocodile Mouth" (impressions up, clicks flat) tracks AI assistant fetches ($r = 0.89$), not human readers ($r \approx 0$): the "impression" is the assistant's grounding query hitting Google before `ChatGPT-User` fetches the origin directly.
+  - Built `/llms.txt` and `<link rel="alternate" type="text/markdown">` `.md` sidecars: zero major labs read `/llms.txt`, training crawlers harvest the `.md` sidecars (4,704 fetches), and live `ChatGPT-User` ignores both to scrape raw HTML.
+- I Am a Node That Thinks It's a Message
+  - You think you're writing essays; the infrastructure treats you as an emitter of $O(n^2)$ graph edges.
+  - Backlink bots fell from 31% of requests in January to 2.6% in December once the neighborhood was mapped - replaced not by humans, but by AI indexers and scrapers in costumes (one GCP scanner wore 38 bot names).
 - Don't infer when you could compute (+ script-it-instead)
 - Don't prompt your agents with html(?)
 
@@ -45,8 +52,6 @@ tags:
   - Slop ouroboros (AI writing specs AI executes) is real but narrow: dangerous only when the sloppy artifact is the durable, load-bearing artifact. Ephemeral scaffolding can be as messy as a Monday standup.
   - Symphony positions spec as primary artifact (slop = fatal). Niko positions spec as ephemeral working state (slop = fine). Architecture determines whether slop matters.
   - Demanding intermediate thinking be polished = demanding you do the work twice. That's theater, not rigor.
-- Asymmetrical Spaceships
-  - No Man's Sky
 - Love the Machine:
   - stockroom (?)
   - OptMem
