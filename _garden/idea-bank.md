@@ -30,14 +30,15 @@ tags:
   - Cursor CMD+K
   - "How to work" scaffolding got eaten by model weights (and took vendor RAG features down with it), while memory, isolation, and closed-loop verification refused to die and migrated out of the harness into plain files and the OS.
 - Two Readers, Zero Overlap
-  - Humans arrive in the first two weeks via curation (Kagi Small Web) to read essays; user-triggered AI assistants show up around day 87 to read reference pages (1,579 fetches -> 12 clicks).
-  - Google Search Console's "Crocodile Mouth" (impressions up, clicks flat) tracks AI assistant fetches ($r = 0.89$), not human readers ($r \approx 0$): the "impression" is the assistant's grounding query hitting Google before `ChatGPT-User` fetches the origin directly.
-  - Built `/llms.txt` and `<link rel="alternate" type="text/markdown">` `.md` sidecars: zero major labs read `/llms.txt`, training crawlers harvest the `.md` sidecars (4,704 fetches), and live `ChatGPT-User` ignores both to scrape raw HTML.
+  - Humans arrive in the first two weeks via curation (thx Kagi Small Web) to read essays; user-triggered AI assistants show up around day 87 to read reference pages.
+  - Google Search Console's "Crocodile Mouth" (impressions up, clicks flat) tracks AI assistant fetches, not human readers: the "impression" is the assistant's grounding query hitting Google before `ChatGPT-User` fetches the origin directly.
+  - Built `/llms.txt` and `<link rel="alternate" type="text/markdown">` `.md` sidecars: zero major labs read `/llms.txt`, training crawlers harvest the `.md` sidecars, and live `ChatGPT-User` ignores both to scrape raw HTML.
 - I Am a Node That Thinks It's a Message
-  - You think you're writing essays; the infrastructure treats you as an emitter of $O(n^2)$ graph edges.
-  - Backlink bots fell from 31% of requests in January to 2.6% in December once the neighborhood was mapped - replaced not by humans, but by AI indexers and scrapers in costumes (one GCP scanner wore 38 bot names).
+  - You think you're writing essays; the infrastructure treats you as an emitter of `O(n^2)` graph edges.
+  - Backlink bots fell from 31% of requests in January to 2.6% in December once the neighborhood was mapped - replaced not by humans, but by AI indexers and scrapers in costumes (one GCP scanner wore 38 UAs).
 - Don't infer when you could compute (+ script-it-instead)
 - Don't prompt your agents with html(?)
+  - or... should you?
 
 ## Garden
 
