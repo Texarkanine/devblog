@@ -23,5 +23,5 @@ group :jekyll_plugins do
   gem "jekyll-remote-theme", "~> 0.6"
   gem "jekyll-seo-tag", "~> 2.9"
   gem "jekyll-sitemap", "~> 1.4"
-  gem "jekyll-llm-sidecars", "~> 0.3"
+  gem "jekyll-llm-sidecars", "~> 0.4"
 end

@@ -13,7 +13,7 @@ module LlmsScopeBuilders
     taxonomy.filter_map do |name, items|
       next unless NavigationalTags.keep?(items)
 
-      scoped = entries.select { |entry| items.include?(entry.item) }
+      scoped = entries.select { |entry| items.include?(entry.page) }
       next if scoped.empty?
 
       JekyllLlmSidecars::Scope.new(
@@ -39,9 +39,9 @@ module LlmsScopeBuilders
     slugify_config = authors_config["slugify"] || {}
     author_data = site.data["authors"] || {}
 
-    author_ids = entries.filter_map { |entry| entry.item.data["author"] }.uniq
+    author_ids = entries.filter_map { |entry| entry.page.data["author"] }.uniq
     author_ids.filter_map do |author_id|
-      scoped = entries.select { |entry| entry.item.data["author"] == author_id }
+      scoped = entries.select { |entry| entry.page.data["author"] == author_id }
       next if scoped.empty?
 
       slug = Jekyll::Utils.slugify(
