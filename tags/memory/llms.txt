@@ -1,0 +1,8 @@
+# memory
+
+> Tag: memory
+
+## Posts
+
+- [Flashbang Your Contributors](https://blog.cani.ne.jp/2026/12/28/flashbang-your-contributors.md): Enterprises are being handed a switch to turn AGENTS.md off, and burned-out maintainers are closing PRs because stranger agents lack project context. Both miss what AGENTS.md is for: a universal bootloader that points incoming agents at your docs and wires up a bounded, reviewable memory for the traps they hit.
+- [The Disintegration of the Persistence of MEMORY.md](https://blog.cani.ne.jp/2026/08/03/disintegration-of-persistence-of-memory-md.md): Agent memory is institutional memory: five kinds will wait for you, one has a start date, and none are MEMORY.md. You need to start remembering ASAP.

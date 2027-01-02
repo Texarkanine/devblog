@@ -1,0 +1,11 @@
+# sci-fi
+
+> Garden tag: sci-fi
+
+## Garden
+
+- [No Man's Sky Ships](https://blog.cani.ne.jp/garden/shrine/asymmetric-spaceships/no-mans-sky-ships.md): <blockquote class="webring-nav"> 	<p>This page is part of <a href="/garden/shrine/asymmetric-spaceships/" style="text-decoration: none;">Asymmetric Spaceships</a>: A shrine to ships that violate symmetry on two or more axes, in major ways.</p> 	<div class="webring-links" style="display: flex; justify-content: space-between; align-items: center; font-size: 1.5em; font-style: normal; margin-top: 1em;"> 		<a href="/garden/shrine/asymmetric-spaceships/millennium-falcon.html" rel="prev" style="text-decoration: none;">&larr;</a> 		<a href="/garden/shrine/asymmetric-spaceships/pulp-scifi-book-covers.html" rel="next" style="text-decoration: none;">&rarr;</a> 	</div> </blockquote>  <hr>
+- [Pulp Sci-Fi Book Covers](https://blog.cani.ne.jp/garden/shrine/asymmetric-spaceships/pulp-scifi-book-covers.md): <blockquote class="webring-nav"> 	<p>This page is part of <a href="/garden/shrine/asymmetric-spaceships/" style="text-decoration: none;">Asymmetric Spaceships</a>: A shrine to ships that violate symmetry on two or more axes, in major ways.</p> 	<div class="webring-links" style="display: flex; justify-content: space-between; align-items: center; font-size: 1.5em; font-style: normal; margin-top: 1em;"> 		<a href="/garden/shrine/asymmetric-spaceships/no-mans-sky-ships.html" rel="prev" style="text-decoration: none;">&larr;</a> 		<a href="/garden/shrine/asymmetric-spaceships/slave-ii.html" rel="next" style="text-decoration: none;">&rarr;</a> 	</div> </blockquote>  <hr>
+- [Unexpected Chris Foss](https://blog.cani.ne.jp/garden/unexpected-chris-foss.md): ## ALIEN Trading Card
+- [Asymmetric Spaceships](https://blog.cani.ne.jp/garden/shrine/asymmetric-spaceships/index.md): A shrine to ships that violate symmetry on two or more axes, in major ways.
+- [Short Stories](https://blog.cani.ne.jp/garden/short-stories.md): A collection of short stories, mostly sci-fi.
